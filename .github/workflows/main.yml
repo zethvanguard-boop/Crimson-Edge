@@ -1,4 +1,3 @@
-
 name: Build
 
 on:
@@ -23,6 +22,8 @@ jobs:
           if [ ! -f settings.gradle ] && [ -f crimson-edge.zip ]; then
             unzip -oq crimson-edge.zip
           fi
+          # Forge module needs this to enable the Forge platform in Loom
+          echo "loom.platform = forge" > forge/gradle.properties
           ls
 
       - name: Set up JDK 17
